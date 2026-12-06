@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MagangIn — Formulir Lamaran</title>
+  <meta name="description" content="Formulir lamaran magang di MagangIn.">
+  <meta name="theme-color" content="#10367D">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MagangIn">
+  <meta property="og:title" content="MagangIn — Formulir Lamaran">
+  <meta property="og:description" content="Formulir lamaran magang di MagangIn.">
+  <meta property="og:image" content="../assets/img/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/apply.css">
+</head>
+<body data-page="jobs">
+<div class="page">
+  <div id="mi-header"></div>
+  <main>
+
+    <section class="page-hero page-hero--tall apply-hero">
+      <div class="container-mi">
+        <a class="back-link" id="backLink" href="jobs.html"><i data-lucide="arrow-left"></i>Kembali</a>
+        <div class="apply-hero__txt">
+          <h1>Lengkapi Data Lamaran</h1>
+          <p>Isi data berikut agar lamaranmu lebih mudah diproses</p>
+          <span class="apply-chip"><img id="chipAvatar" src="../assets/img/avatar-uiux.png" alt=""><span id="chipText"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stepper" aria-label="Langkah lamaran">
+      <span class="stepper__dot is-done" id="st1"><i data-lucide="circle-check-big"></i></span>
+      <span class="stepper__line is-done"></span>
+      <span class="stepper__dot is-active" id="st2">2</span>
+      <span class="stepper__line" id="line2"></span>
+      <span class="stepper__dot" id="st3">3</span>
+    </div>
+
+    <form id="applyForm" class="apply-form" novalidate>
+      <section class="a-card">
+        <h2>Data Diri</h2>
+        <div class="a-grid">
+          <div><label for="aName">Nama Lengkap</label><input id="aName" class="a-input" type="text"></div>
+          <div><label for="aEmail">Email</label><input id="aEmail" class="a-input" type="email"></div>
+          <div><label for="aPhone">Nomor Telepon</label><input id="aPhone" class="a-input" type="tel"></div>
+          <div><label for="aSem">Semester Saat Ini</label><input id="aSem" class="a-input" type="number" min="1" max="14"></div>
+        </div>
+        <span class="mi-error" id="eData"></span>
+      </section>
+
+      <section class="a-card">
+        <h2>Dokumen</h2>
+        <label class="a-lab">Curriculum Vitae (CV)</label>
+        <div class="drop" id="dropCv" tabindex="0" role="button">
+          <i data-lucide="upload"></i>
+          <p class="drop__t">Seret file ke sini atau <b>pilih file</b></p>
+          <p class="drop__s">Format PDF atau DOCX · Maksimal 5MB</p>
+          <input type="file" id="fileCv" accept=".pdf,.docx" hidden>
+        </div>
+        <span class="mi-error" id="eCv"></span>
+        <label class="a-lab a-lab--2">Portofolio <small>(Opsional)</small></label>
+        <div class="drop" id="dropPf" tabindex="0" role="button">
+          <i data-lucide="upload"></i>
+          <p class="drop__t">Seret file ke sini atau <b>pilih file</b></p>
+          <p class="drop__s">Format PDF atau DOCX · Maksimal 5MB</p>
+          <input type="file" id="filePf" accept=".pdf,.docx" hidden>
+        </div>
+      </section>
+
+      <section class="a-card a-card--sched">
+        <h2>Sinkronkan Jadwal Kuliahmu</h2>
+        <p class="a-sub">Biar kami rekomendasikan magang yang nggak bentrok sama kuliah</p>
+        <div class="sched">
+          <div class="sched__row">
+            <label class="sched__opt" data-opt="upload"><input type="radio" name="sched" value="upload"><span class="mi-radio__dot"></span><span><b>Upload foto jadwal kuliah</b><small>Format JPG atau PNG</small></span></label>
+            <button class="sched__upl" type="button" id="btnSchedUpload"><i data-lucide="upload"></i>Upload file</button>
+            <input type="file" id="fileSched" accept=".jpg,.jpeg,.png" hidden>
+          </div>
+          <label class="sched__opt" data-opt="google"><input type="radio" name="sched" value="google"><span class="mi-radio__dot"></span><span><b>Import dari Google Calendar</b></span><span class="sched__ok d-none" id="gcOk"><em>Terhubung</em><i data-lucide="check"></i></span></label>
+          <div>
+            <label class="sched__opt" data-opt="manual"><input type="radio" name="sched" value="manual"><span class="mi-radio__dot"></span><span><b>Input Manual</b></span></label>
+            <div class="manual d-none" id="manualBox">
+              <div id="manualRows"></div>
+              <button type="button" class="manual__add" id="btnAddRow"><i data-lucide="plus"></i>Tambah baris</button>
+            </div>
+          </div>
+        </div>
+        <span class="mi-error" id="eSched"></span>
+      </section>
+
+      <section class="a-card a-card--rec">
+        <h2>Surat rekomendasi Dosen</h2>
+        <label class="a-lab">Surat Rekomendasi Dosen</label>
+        <label class="rec-opt"><input type="radio" name="rec" value="Ya"><span class="mi-radio__dot"></span>Ya, saya ingin meminta surat rekomendasi ke dosen</label>
+        <label class="rec-opt"><input type="radio" name="rec" value="Tidak"><span class="mi-radio__dot"></span>Tidak, saya akan lamar tanpa rekomendasi</label>
+        <span class="mi-error" id="eRec"></span>
+      </section>
+
+      <div class="apply-submit"><button class="mi-btn" type="submit">Kirim Lamaran</button></div>
+    </form>
+  </main>
+  <div id="mi-footer"></div>
+</div>
+
+  <div class="modal fade mi-modal mi-modal--lg" id="confirmModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="mi-modal__head mi-modal__head--center"><h5>Konfirmasi Kirim Lamaran</h5></div>
+    <div class="mi-modal__body">
+      <p class="mi-confirm-text" id="confText"></p>
+      <div class="mi-summary" id="confRows"></div>
+      <div class="mi-modal__actions"><button type="button" class="btn-mi btn-mi--ghost" data-bs-dismiss="modal">Batal</button><button type="button" class="btn-mi btn-mi--solid" id="btnConfirm">Ya, Kirim Lamaran</button></div>
+    </div>
+  </div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="../data/jobs.js"></script>
+  <script src="../data/lecturers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/recommend.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/apply.js"></script>
+</body>
+</html>

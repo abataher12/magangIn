@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MagangIn Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="adm" >
+<div class="adm-shell">
+  <aside class="adm-side" id="admSide"></aside>
+  <div class="adm-main">
+    <header class="adm-top" id="admTop"></header>
+    <main class="adm-content">
+      <div class="toolbar"><label class="search-a"><i data-lucide="search"></i><input id="q" type="search" placeholder="Cari nama atau email dosen..." autocomplete="off"></label>
+        <button class="btn-a ml-auto" id="btnNew" type="button"><i data-lucide="plus"></i>Tambah Dosen</button></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Dosen</th><th>Email login</th><th>Permintaan</th><th>Menunggu</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    </main>
+  </div>
+</div>
+<div class="modal fade" id="lecModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title" id="lecT">Tambah Dosen</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+  <form id="lecForm" novalidate><div class="modal-body">
+    <div class="f-grp"><label class="lbl" for="lName">Nama lengkap + gelar *</label><input class="inp-a" id="lName"></div>
+    <div class="f-grp"><label class="lbl" for="lEmail">Email login *</label><input class="inp-a" id="lEmail" type="email"></div>
+    <div class="f-grp"><label class="lbl" for="lPass">Kata sandi *</label><input class="inp-a" id="lPass" type="text" autocomplete="off"><span class="f-err" id="lErr"></span></div>
+  </div><div class="modal-footer"><button type="button" class="btn-a btn-a--ghost" data-bs-dismiss="modal">Batal</button><button type="submit" class="btn-a"><i data-lucide="save"></i>Simpan</button></div></form>
+</div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="../data/jobs.js"></script>
+  <script src="../data/lecturers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-lects.js"></script>
+</body>
+</html>

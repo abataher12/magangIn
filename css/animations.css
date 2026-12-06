@@ -1,0 +1,152 @@
+/* =========================================================
+   MagangIn — animations.css  (animasi halus, hormati reduced-motion)
+   ========================================================= */
+@keyframes miFadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes miFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes miSlideDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes miPop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes miFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes miPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(16, 54, 125, .35); } 50% { box-shadow: 0 0 0 12px rgba(16, 54, 125, 0); } }
+@keyframes miShine { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.25) rotate(14deg); } }
+@keyframes miGradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* Transisi halaman */
+body { animation: miFadeIn .5s ease both; }
+.mi-header { animation: miSlideDown .55s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* Hero beranda & header halaman dalam */
+.hero > * { animation: miFadeUp .8s cubic-bezier(.2, .8, .2, 1) both; }
+.hero > :nth-child(1) { animation-delay: .1s; } .hero > :nth-child(2) { animation-delay: .2s; }
+.hero > :nth-child(3) { animation-delay: .32s; } .hero > :nth-child(4) { animation-delay: .44s; }
+.hero__star { animation: miShine 2.8s ease-in-out infinite; }
+.hero, .cta { background-size: 140% 140%; animation: miGradient 14s ease-in-out infinite; }
+.page-hero h1, .page-hero p, .d-hero__row, .apply-hero__txt, .back-link, .jobs-search { animation: miFadeUp .7s cubic-bezier(.2, .8, .2, 1) both; }
+.page-hero p { animation-delay: .12s; } .jobs-search { animation-delay: .22s; }
+
+/* Auth */
+.auth-brand > * { animation: miFadeUp .8s cubic-bezier(.2, .8, .2, 1) both; }
+.auth-brand__logo { animation-name: miPop; animation-duration: .7s; }
+.auth-brand > :nth-child(2) { animation-delay: .15s; } .auth-brand > :nth-child(3) { animation-delay: .25s; }
+.auth-panel__box, .forgot__box { animation: miFadeUp .8s .1s cubic-bezier(.2, .8, .2, 1) both; }
+.forgot__brand, .forgot__tag { animation: miFadeUp .8s .2s both; }
+
+/* Reveal saat scroll */
+.reveal { opacity: 0; transform: translateY(56px) scale(.95); }
+.reveal[data-dir="left"] { transform: translateX(-80px) scale(.95); }
+.reveal[data-dir="right"] { transform: translateX(80px) scale(.95); }
+.reveal.is-visible { opacity: 1; transform: none; transition: opacity .9s ease, transform .9s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--d, 0s); }
+
+/* Hover kartu */
+.stat, .feature, .job, .why__card, .testi__card, .s-card, .prof__card, .d-side {
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.stat:hover, .feature:hover, .job:hover, .testi__card:hover, .s-card:hover, .why__card:hover { transform: translateY(-10px); box-shadow: 4px 18px 26px rgba(16, 54, 125, .28); }
+.stat__ico { animation: miFloat 4s ease-in-out infinite; }
+.stat:nth-child(2) .stat__ico { animation-delay: .6s; } .stat:nth-child(3) .stat__ico { animation-delay: 1.2s; }
+.feature__ico, .step__ico, .why__card img { transition: transform .35s ease; }
+.feature:hover .feature__ico, .step:hover .step__ico, .why__card:hover img { transform: scale(1.12) rotate(-4deg); }
+
+/* Tombol & tautan */
+.mi-btn, .hero__btn, .cta__btn, .mi-btn-nav, .p-save, .btn-mi, .tab, .btn-detail, .sched__upl, .manual__add, .pager button, .mi-user {
+  transition: transform .2s ease, filter .2s ease, background-color .2s ease, box-shadow .2s ease, color .2s ease, border-color .2s ease;
+}
+.mi-btn:hover, .hero__btn:hover, .cta__btn:hover, .mi-btn-nav:hover, .p-save:hover, .pager button:not(:disabled):hover, .tab:hover, .mi-user:hover { transform: translateY(-2px); }
+.mi-btn:active, .hero__btn:active, .cta__btn:active, .p-save:active, .btn-mi:active { transform: translateY(0) scale(.98); }
+.hero__btn svg, .cta__btn svg { transition: transform .25s ease; }
+.hero__btn:hover svg, .cta__btn:hover svg { transform: translateX(5px); }
+.mi-link { position: relative; }
+.mi-link::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 2px; width: 100%; background: var(--sky); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.mi-link:hover::after, .mi-link.active::after { transform: scaleX(1); }
+.mi-footer__nav a { display: inline-block; transition: transform .2s ease, color .2s ease; }
+.mi-footer__nav a:hover { transform: translateX(4px); }
+.mi-brand img, .auth-brand__logo { transition: transform .4s ease; }
+.mi-brand:hover img { transform: rotate(-6deg) scale(1.06); }
+
+/* Form & input */
+.mi-field__input, .a-input, .p-input, .mi-input, .forgot__input, .filter__select, .jobs-search { transition: box-shadow .25s ease, border-color .25s ease; }
+.mi-radio__dot, .switch, .switch span, .tab span { transition: all .25s ease; }
+.drop, .sched__opt, .rec-opt, .prof__menu button { transition: background-color .25s ease, border-color .25s ease, transform .25s ease; }
+.drop:hover { transform: translateY(-2px); }
+.stepper__dot.is-active { animation: miPulse 2.2s ease-in-out infinite; }
+.stepper__line { transition: background-color .5s ease; }
+.mi-error { animation: miFadeUp .3s ease both; }
+.jobs-grid .job, .s-list .s-card { animation: miFadeUp .5s ease both; }
+.jobs-grid .job:nth-child(2), .s-list .s-card:nth-child(2) { animation-delay: .06s; }
+.jobs-grid .job:nth-child(3), .s-list .s-card:nth-child(3) { animation-delay: .12s; }
+.jobs-grid .job:nth-child(4) { animation-delay: .18s; } .jobs-grid .job:nth-child(5) { animation-delay: .24s; } .jobs-grid .job:nth-child(6) { animation-delay: .3s; }
+#tab-data, #tab-security, #tab-history { animation: miFadeUp .45s ease both; }
+
+/* Modal & sukses */
+.modal.fade .modal-dialog { transform: scale(.94) translateY(14px); transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .3s; }
+.modal.show .modal-dialog { transform: none; }
+.mi-success__check, .g-success__check { animation: miPop .6s cubic-bezier(.2, .8, .2, 1) both; }
+.mi-success h3, .mi-success p { animation: miFadeUp .5s .25s both; }
+.g-acc { transition: background-color .2s ease, transform .2s ease; } .g-acc:hover { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ================= Animasi tambahan (lebih terasa) ================= */
+@keyframes miOrb1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(8rem, 5rem) scale(1.25); } }
+@keyframes miOrb2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-7rem, -4rem) scale(1.3); } }
+@keyframes miShimmer { to { background-position: 200% center; } }
+@keyframes miGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .0); } 50% { box-shadow: 0 0 1.5rem 0 rgba(116, 180, 218, .65); } }
+@keyframes miRipple { to { transform: scale(4); opacity: 0; } }
+@keyframes miBlink { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
+/* Latar bergerak (orb) */
+.hero, .cta, .page-hero, .auth-brand, .forgot__bottom { position: relative; overflow: hidden; isolation: isolate; }
+.hero::before, .cta::before, .page-hero::before, .auth-brand::before, .forgot__bottom::before,
+.hero::after, .cta::after, .page-hero::after, .auth-brand::after, .forgot__bottom::after {
+  content: ""; position: absolute; border-radius: 50%; filter: blur(40px); pointer-events: none; z-index: -1;
+}
+.hero::before, .cta::before, .page-hero::before, .auth-brand::before, .forgot__bottom::before { width: 26rem; height: 26rem; background: rgba(116, 180, 218, .38); top: -9rem; left: -6rem; animation: miOrb1 11s ease-in-out infinite; }
+.hero::after, .cta::after, .page-hero::after, .auth-brand::after, .forgot__bottom::after { width: 22rem; height: 22rem; background: rgba(255, 255, 255, .16); bottom: -9rem; right: -5rem; animation: miOrb2 14s ease-in-out infinite; }
+.hero > * { position: relative; z-index: 1; }
+
+/* Teks sorot berkilau */
+.hero h1 span {
+  background: linear-gradient(90deg, #74b4da 0%, #e6f6ff 25%, #74b4da 50%, #e6f6ff 75%, #74b4da 100%);
+  background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: miShimmer 5s linear infinite;
+}
+.hero__badge { animation: miFadeUp .8s .1s both, miGlow 3s 1s ease-in-out infinite; }
+
+/* Kilau tombol saat hover + ripple klik */
+.mi-btn, .hero__btn, .cta__btn, .p-save, .btn-mi, .mi-btn-nav { position: relative; overflow: hidden; }
+.mi-btn::before, .hero__btn::before, .cta__btn::before, .p-save::before, .mi-btn-nav::before {
+  content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; pointer-events: none;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .5), transparent); transform: skewX(-20deg); transition: left .7s ease;
+}
+.mi-btn:hover::before, .hero__btn:hover::before, .cta__btn:hover::before, .p-save:hover::before, .mi-btn-nav:hover::before { left: 140%; }
+.mi-ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .55); width: 5rem; height: 5rem; margin: -2.5rem 0 0 -2.5rem; transform: scale(0); animation: miRipple .65s ease-out forwards; pointer-events: none; }
+
+/* Kartu 3D saat disentuh */
+.stat, .feature, .job, .why__card, .testi__card { will-change: transform; }
+
+/* Progress scroll + navbar mengecil */
+.mi-progress { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 3000; background: linear-gradient(90deg, #74b4da, #6bfe00); border-radius: 0 4px 4px 0; box-shadow: 0 0 10px rgba(116, 180, 218, .8); }
+.mi-nav__inner { transition: min-height .35s ease, padding .35s ease; }
+.mi-brand img, .mi-brand span, .mi-user { transition: width .35s ease, height .35s ease, font-size .35s ease, transform .35s ease; }
+.mi-header { transition: box-shadow .35s ease, background-color .35s ease; }
+.mi-header.is-scrolled { box-shadow: 0 8px 24px rgba(0, 0, 0, .35); background: rgba(16, 54, 125, .96); backdrop-filter: blur(8px); }
+.mi-header.is-scrolled .mi-nav__inner { min-height: 4.4rem; padding-block: .4rem; }
+.mi-header.is-scrolled .mi-brand img { width: 2.8rem; height: 2.8rem; }
+.mi-header.is-scrolled .mi-user { width: 2.9rem; height: 2.9rem; }
+
+/* Transisi keluar halaman */
+body.is-leaving { opacity: 0; transform: translateY(-8px); transition: opacity .28s ease, transform .28s ease; }
+body { transition: opacity .28s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mi-progress { display: none; } .hero h1 span { color: var(--sky); background: none; }
+}
+
+/* ---- Tombol kembali ke atas ---- */
+.mi-top { position: fixed; right: 1.5rem; bottom: 1.5rem; width: 3.25rem; height: 3.25rem; border-radius: 50%; border: 0; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(16,54,125,.4); opacity: 0; transform: translateY(1.25rem) scale(.8); pointer-events: none; transition: opacity .3s ease, transform .3s ease, background-color .2s; z-index: 1500; }
+.mi-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.mi-top:hover { background: var(--sky); transform: translateY(-4px); }
+.mi-top svg { width: 1.5rem; height: 1.5rem; }
+@media (max-width: 767.98px) { .mi-top { width: 2.75rem; height: 2.75rem; right: 1rem; bottom: 1rem; } }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MagangIn Dosen</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="adm" data-page="dosen">
+<div class="adm-shell">
+  <aside class="adm-side" id="admSide"></aside>
+  <div class="adm-main">
+    <header class="adm-top" id="admTop"></header>
+    <main class="adm-content">
+      <div class="stat-grid" id="stats" style="grid-template-columns:repeat(3,1fr)"></div>
+      <div class="toolbar"><div class="pills" id="tabs"></div></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mahasiswa</th><th>Lowongan</th><th>Catatan mahasiswa</th><th>Diterima</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="pager-a" id="pg"></div>
+    </main>
+  </div>
+</div>
+<div class="modal fade" id="respModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">Tanggapi Permintaan</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+  <form id="respForm" novalidate><div class="modal-body">
+    <dl class="kv" id="respKv" style="margin-bottom:18px"></dl>
+    <div class="f-grp"><span class="lbl">Keputusan *</span>
+      <div class="chk-grid" style="grid-template-columns:1fr 1fr"><label class="chk"><input type="radio" name="dec" value="Disetujui" checked>Setujui</label><label class="chk"><input type="radio" name="dec" value="Ditolak">Tolak</label></div></div>
+    <div class="f-grp"><label class="lbl" for="rNote">Pesan untuk mahasiswa <small>(opsional)</small></label><textarea class="txt-a" id="rNote" placeholder="mis. Silakan hubungi saya untuk tanda tangan basah."></textarea></div>
+    <div class="f-grp" id="letterGrp"><label class="lbl" for="rFile">Surat rekomendasi <small>(PDF, maks. 700KB)</small></label><input class="inp-a" id="rFile" type="file" accept="application/pdf,.pdf" style="padding-top:8px"><span class="f-err" id="rErr"></span></div>
+  </div><div class="modal-footer"><button type="button" class="btn-a btn-a--ghost" data-bs-dismiss="modal">Batal</button><button type="submit" class="btn-a"><i data-lucide="send"></i>Kirim Tanggapan</button></div></form>
+</div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="../data/jobs.js"></script>
+  <script src="../data/lecturers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/dosen.js"></script>
+</body>
+</html>

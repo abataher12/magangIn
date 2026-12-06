@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk — MagangIn</title>
+  <meta name="description" content="Masuk ke akun MagangIn.">
+  <meta name="theme-color" content="#10367D">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MagangIn">
+  <meta property="og:title" content="Masuk — MagangIn">
+  <meta property="og:description" content="Masuk ke akun MagangIn.">
+  <meta property="og:image" content="../assets/img/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body data-page="login">
+  <main class="auth auth--login">
+    <aside class="auth-brand">
+      <img class="auth-brand__logo" src="../assets/img/logo.png" alt="Logo MagangIn">
+      <h2 class="auth-brand__name">MagangIn</h2>
+      <p class="auth-brand__tag">Temukan Peluang Magang Terbaikmu</p>
+      <div class="auth-brand__foot">
+        <p class="l1">Dibuat dengan hati untuk mahasiswa Indonesia</p>
+        <p class="l2">© 2026 MagangIn. Hak cipta dilindungi.</p>
+      </div>
+    </aside>
+
+    <section class="auth-panel">
+      <div class="auth-panel__box">
+        <h1 class="auth-title">Masuk</h1>
+        <hr class="auth-divider">
+
+        <form id="loginForm" novalidate>
+          <div class="auth-group" style="margin-top:2.75rem">
+            <label class="auth-label" for="loginEmail">Email</label>
+            <div class="mi-field" id="fEmail">
+              <span class="mi-field__icon"><i data-lucide="user"></i></span>
+              <input class="mi-field__input" id="loginEmail" type="email" placeholder="Masukkan alamat email" autocomplete="email">
+            </div>
+            <span class="mi-error" id="eEmail"></span>
+          </div>
+
+          <div class="auth-group">
+            <label class="auth-label" for="loginPass">kata Sandi</label>
+            <div class="mi-field" id="fPass">
+              <span class="mi-field__icon"><i data-lucide="lock"></i></span>
+              <input class="mi-field__input" id="loginPass" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password">
+              <button class="mi-field__eye" type="button" data-toggle-pass="loginPass" aria-label="Tampilkan kata sandi"><i data-lucide="eye"></i></button>
+            </div>
+            <span class="mi-error" id="ePass"></span>
+          </div>
+
+          <div class="auth-row">
+            <label class="auth-check"><input type="checkbox" id="rememberMe"><span class="auth-check__dot"></span>Ingatkan saya</label>
+            <a href="forgot-password.html">Lupa kata sandi?</a>
+          </div>
+
+          <div class="auth-submit"><button class="mi-btn" type="submit">Masuk</button></div>
+        </form>
+
+        <p class="auth-switch">Tidak punyai akun? <a href="register.html">Daftar di sini</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="../data/jobs.js"></script>
+  <script src="../data/lecturers.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth-login.js"></script>
+</body>
+</html>

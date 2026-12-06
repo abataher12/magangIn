@@ -1,0 +1,2 @@
+/* Tentang */
+MI.ui.init();

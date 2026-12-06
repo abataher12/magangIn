@@ -1,0 +1,81 @@
+/* Daftar Lowongan */
+.jobs-hero__in { padding-inline: clamp(1rem, 6.7vw, 6rem); }
+.jobs-hero h1 { margin-top: 0; }
+.jobs-search { display: flex; align-items: center; gap: 1.375rem; background: var(--bg); border-radius: 0.625rem; height: 3.875rem; max-width: 60.4375rem; width: 100%; padding: 0 1.5rem; margin-top: 2.125rem; color: #777; font-size: 1.75rem; }
+.jobs-search input { flex: 1; border: 0; background: transparent; outline: none; font-size: clamp(1rem,1.67vw,1.5rem); color: #333; min-width: 0; }
+.jobs-search input::placeholder { color: #777; }
+
+.jobs-body { display: grid; grid-template-columns: 22.25rem 1fr; gap: 2.1875rem; padding-top: 3rem; padding-bottom: 3.75rem; align-items: start; }
+.filter { background: #fff; border-radius: 1.25rem; box-shadow: var(--shadow); padding: 2.25rem 2.1875rem 1.875rem; }
+.filter h2 { font-size: 2rem; font-weight: 700; color: var(--navy); margin: 0 0 1.75rem; }
+.filter__group { border-bottom: 1.5px solid #555; padding-bottom: 1.25rem; margin-bottom: 1.375rem; }
+.filter__group--last { border: 0; margin: 0; padding: 0; }
+.filter__group h3 { font-size: 1.25rem; font-weight: 500; margin: 0 0 0.875rem; }
+.filter .mi-radio { font-size: 1rem; color: #777; margin-bottom: 1rem; }
+.filter .mi-radio:last-child { margin-bottom: 0; }
+.filter__select { width: 100%; height: 3.125rem; border: 0; border-radius: 0.625rem; background-color: var(--bg); box-shadow: 0 3px 0.3125rem rgba(0,0,0,.25); padding: 0 2.5rem 0 1rem; font-size: 1rem; color: #333; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.875rem center; }
+
+.jobs-count { font-size: 1.25rem; margin: 0 0 1.5rem; }
+.jobs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.job { background: #fff; border-radius: 1.25rem; box-shadow: var(--shadow); padding: 1.75rem; display: flex; flex-direction: column; min-height: 21.125rem; }
+.job__head { display: flex; gap: 0.875rem; align-items: flex-start; }
+.job__head img { width: 4.0625rem; height: 4.0625rem; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.job__head h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin: 0; }
+.job__head small { display: block; font-size: 0.6875rem; color: #444; margin-top: 0.25rem; }
+
+.pill { display: flex; align-items: center; gap: 0.5rem; height: 1.75rem; border-radius: 0.5rem; padding: 0 0.75rem; font-size: 0.875rem; font-weight: 600; margin: 1.125rem 0 1.25rem; }
+.pill svg { width: 1rem; height: 1rem; }
+.pill--Fleksibel { background: #ddffc9; color: #3fd400; }
+.pill--PartTime { background: #cdd4e6; color: var(--navy); }
+.pill--Weekend { background: #ebdaf8; color: #9333ea; }
+.pill--FullTime { background: #ffe9c2; color: #c77700; }
+.job__row { display: flex; align-items: center; gap: 0.75rem; font-size: 1rem; color: #555; margin-bottom: 1rem; }
+.job__row svg { color: var(--sky); width: 1.5rem; height: 1.5rem; }
+.job .mi-btn { margin-top: auto; height: 3.625rem; font-size: 1.5rem; font-weight: 500; width: 100%; }
+.jobs-empty { grid-column: 1 / -1; text-align: center; padding: 3.75rem 0; font-size: 1.25rem; color: #666; }
+
+.pager { display: flex; justify-content: center; gap: 0.75rem; margin-top: 2.5rem; }
+.pager button { width: 3.75rem; height: 3.75rem; border: 0; border-radius: 0.625rem; background: #e1e1e1; font-size: 2rem; font-weight: 700; color: #000; display: flex; align-items: center; justify-content: center; }
+.pager button.is-active { background: var(--sky); color: #fff; }
+.pager button:disabled { opacity: .5; cursor: not-allowed; }
+
+@media (max-width: 991.98px) { .jobs-body { grid-template-columns: 250px minmax(0, 1fr); gap: 24px; } .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .job__head h3 { font-size: 18px; } }
+@media (max-width: 767.98px) { .jobs-body { grid-template-columns: 1fr; } .jobs-grid { grid-template-columns: 1fr; } .pager button { width: 48px; height: 48px; font-size: 24px; } }
+
+/* ---- Tambahan: simpan lowongan, badge deadline, skeleton ---- */
+.jobs-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.jobs-bar .jobs-count { margin: 0; }
+.saved-toggle { display: inline-flex; align-items: center; gap: 0.5rem; border: 2px solid var(--sky); background: #fff; color: var(--sky); border-radius: 2rem; padding: 0.4rem 1.1rem; font-size: 1rem; font-weight: 600; transition: all .2s ease; }
+.saved-toggle:hover { background: #f4fafd; transform: translateY(-2px); }
+.saved-toggle.is-on { background: var(--pink); border-color: var(--pink); color: #fff; }
+.saved-toggle.is-on svg { fill: #fff; }
+
+.job { position: relative; }
+.job__save { position: absolute; top: 1rem; right: 1rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 0; background: #f1f6fa; color: #9bb4c6; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; transition: transform .2s ease, background-color .2s ease, color .2s ease; z-index: 2; }
+.job__save:hover { transform: scale(1.12); color: var(--pink); }
+.job__save.is-on { background: #fde8f5; color: var(--pink); animation: miHeart .45s ease; }
+.job__save.is-on svg { fill: var(--pink); }
+.job__head > div { padding-right: 2.25rem; }
+@keyframes miHeart { 0% { transform: scale(1); } 40% { transform: scale(1.4); } 70% { transform: scale(.9); } 100% { transform: scale(1); } }
+
+.dl-tag { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.6rem; border-radius: 1rem; margin-left: 0.25rem; white-space: nowrap; }
+.dl-tag--closed { background: #ffe1dc; color: #c01a00; }
+.dl-tag--soon { background: #fff0d1; color: #b36b00; animation: miBlink 1.8s ease-in-out infinite; }
+.job--closed { opacity: .72; }
+.job--closed .job__head img { filter: grayscale(1); }
+
+.job--skeleton { gap: 0.9rem; pointer-events: none; }
+.job--skeleton i { display: block; height: 1.1rem; border-radius: 0.5rem; background: linear-gradient(90deg, #ececec 25%, #f7f7f7 45%, #ececec 65%); background-size: 200% 100%; animation: miSkel 1.2s linear infinite; }
+.job--skeleton i:nth-child(1) { height: 4rem; width: 70%; } .job--skeleton i:nth-child(2) { width: 40%; }
+.job--skeleton i:nth-child(3) { width: 85%; } .job--skeleton i:nth-child(4) { height: 3.2rem; margin-top: auto; }
+@keyframes miSkel { to { background-position: -200% 0; } }
+.d-side .mi-btn--outline.is-on { background: #fde8f5; border-color: var(--pink); color: var(--pink); }
+.d-side .mi-btn--outline.is-on svg { fill: var(--pink); }
+
+/* ---- Kecocokan jadwal ---- */
+.match { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8125rem; font-weight: 600; border-radius: 1rem; padding: 0.15rem 0.7rem; font-style: normal; }
+.match svg { width: 0.95rem; height: 0.95rem; }
+.match--fit { background: #ddffc9; color: #2a8f00; } .match--clash { background: #ffe1dc; color: #c01a00; }
+.job .match { margin: -0.6rem 0 1rem; align-self: flex-start; }
+.sched-hint { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 1.25rem; font-size: 0.9375rem; color: var(--navy); background: #e3f0f8; border-radius: 0.6rem; padding: 0.5rem 0.9rem; }
+.sched-hint:hover { background: #d3e8f4; color: var(--navy); }
